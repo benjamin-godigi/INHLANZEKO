@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Menu, Monitor, X } from 'lucide-react';
+import { Menu, Monitor, Play, X } from 'lucide-react';
 import { DEMO_CONFIG } from '../data/siteContent';
 import { buildDesignerWhatsAppHref } from '../utils/siteLogic';
 import { BrandMark } from './BrandMark';
 
 interface HeaderChromeProps {
   onOpenDesignerModal: () => void;
+  onOpenVideoPage: () => void;
 }
 
 const NAV_LINKS = [
@@ -17,7 +18,10 @@ const NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export const HeaderChrome: React.FC<HeaderChromeProps> = ({ onOpenDesignerModal }) => {
+export const HeaderChrome: React.FC<HeaderChromeProps> = ({
+  onOpenDesignerModal,
+  onOpenVideoPage,
+}) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const designerWhatsAppHref = buildDesignerWhatsAppHref(DEMO_CONFIG.designerWhatsappNumber);
 
@@ -46,25 +50,35 @@ export const HeaderChrome: React.FC<HeaderChromeProps> = ({ onOpenDesignerModal 
               — Like what you see?
             </p>
           </div>
-          {designerWhatsAppHref ? (
-            <a
-              href={designerWhatsAppHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              title={`Chat with the designer on WhatsApp (${DEMO_CONFIG.designerPhonePlaceholder})`}
-              className="self-start sm:self-auto shrink-0 whitespace-nowrap inline-flex items-center justify-center rounded-md bg-[#F2B749] px-3 sm:px-4 py-1 sm:py-1.5 text-[11px] sm:text-xs font-semibold text-[#0B1E3D] hover:bg-[#f7c86d] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-all cursor-pointer"
-            >
-              Contact the Designer
-            </a>
-          ) : (
+          <div className="flex items-center gap-2.5 self-start sm:self-auto shrink-0">
             <button
               type="button"
-              onClick={onOpenDesignerModal}
-              className="self-start sm:self-auto shrink-0 whitespace-nowrap rounded-md bg-[#F2B749] px-3 sm:px-4 py-1 sm:py-1.5 text-[11px] sm:text-xs font-semibold text-[#0B1E3D] hover:bg-[#f7c86d] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-all cursor-pointer"
+              onClick={onOpenVideoPage}
+              className="hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/20 active:scale-[0.98] transition-all cursor-pointer"
             >
-              Contact the Designer
+              <Play className="h-3 w-3 fill-current text-[#F2B749]" aria-hidden="true" />
+              <span>Watch 36s Video</span>
             </button>
-          )}
+            {designerWhatsAppHref ? (
+              <a
+                href={designerWhatsAppHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={`Chat with the designer on WhatsApp (${DEMO_CONFIG.designerPhonePlaceholder})`}
+                className="whitespace-nowrap inline-flex items-center justify-center rounded-md bg-[#F2B749] px-3 sm:px-4 py-1 sm:py-1.5 text-[11px] sm:text-xs font-semibold text-[#0B1E3D] hover:bg-[#f7c86d] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-all cursor-pointer"
+              >
+                Contact the Designer
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={onOpenDesignerModal}
+                className="whitespace-nowrap rounded-md bg-[#F2B749] px-3 sm:px-4 py-1 sm:py-1.5 text-[11px] sm:text-xs font-semibold text-[#0B1E3D] hover:bg-[#f7c86d] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-all cursor-pointer"
+              >
+                Contact the Designer
+              </button>
+            )}
+          </div>
         </div>
       </div>
 

@@ -5,12 +5,18 @@ import {
   buildDesignerWhatsAppHref,
   buildWhatsAppHref,
   buildWhatsAppMessage,
+  DEMO_VIDEO_CAPTIONS,
+  DEMO_VIDEO_CHAPTERS,
   filterGallery,
   filterServices,
   formatEnquirySummary,
   formatSouthAfricanWhatsAppDigits,
+  formatVideoClock,
+  getActiveVideoCaption,
+  getActiveVideoChapter,
   hasFormErrors,
   INITIAL_CONTACT_FORM,
+  resolvePageModeFromLocation,
   validateContactForm,
 } from './siteLogic';
 
@@ -109,4 +115,26 @@ test('formatEnquirySummary produces clean multiline draft summary', () => {
   assert.ok(summary.includes('INHLANZEKO PROFESSIONAL SERVICES (PTY) LTD'));
   assert.ok(summary.includes('Company / Organisation: Not specified'));
   assert.ok(summary.includes('Service Required: JoJo Tank Cleaning'));
+});
+
+test('resolvePageModeFromLocation identifies demo-video route from query, hash, or path', () => {
+  assert.equal(resolvePageModeFromLocation('', '', '/'), 'website');
+  assert.equal(resolvePageModeFromLocation('?page=demo-video', '', '/'), 'demo-video');
+  assert.equal(resolvePageModeFromLocation('?view=demo-video', '', '/'), 'demo-video');
+  assert.equal(resolvePageModeFromLocation('', '#demo-video', '/'), 'demo-video');
+  assert.equal(resolvePageModeFromLocation('', '', '/demo-video'), 'demo-video');
+});
+
+test('video chapters and captions map timestamps cleanly across 36-second timeline', () => {
+  assert.equal(DEMO_VIDEO_CHAPTERS.length, 8);
+  assert.equal(DEMO_VIDEO_CAPTIONS.length, 11);
+  assert.equal(getActiveVideoChapter(0).id, 'intro');
+  assert.equal(getActiveVideoChapter(10.5).id, 'services');
+  assert.equal(getActiveVideoChapter(24).id, 'mobile');
+  assert.equal(getActiveVideoChapter(35.5).id, 'launch');
+
+  assert.equal(getActiveVideoCaption(1.0).text, 'BUILT TO WIN SCHOOLS & BIGGER CONTRACTS');
+  assert.equal(getActiveVideoCaption(25.0).text, 'LOOKS SHARP ON PHONES & BUILT FOR GOOGLE SEARCH');
+  assert.equal(formatVideoClock(0), '0:00');
+  assert.equal(formatVideoClock(36), '0:36');
 });

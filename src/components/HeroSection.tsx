@@ -1,14 +1,18 @@
 import React, { useState } from 'react';
-import { ArrowRight, Building2, MessageCircle } from 'lucide-react';
+import { ArrowRight, Building2, MessageCircle, Play } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { AnimatedHeadline, RevealBlock } from './MotionPrimitives';
 import { COMPANY_INFO } from '../data/siteContent';
 
 interface HeroSectionProps {
   onOpenWhatsApp: (serviceName?: string) => void;
+  onOpenVideoPage: () => void;
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenWhatsApp }) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({
+  onOpenWhatsApp,
+  onOpenVideoPage,
+}) => {
   const [imgError, setImgError] = useState(false);
 
   return (
@@ -100,6 +104,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenWhatsApp }) => {
                     aria-hidden="true"
                   />
                   <span>Enquire on WhatsApp</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={onOpenVideoPage}
+                  className="group inline-flex items-center justify-center gap-2 rounded-lg border border-[#F2B749]/65 bg-[#071426]/65 backdrop-blur-sm px-5 py-3.5 text-sm sm:text-base font-semibold text-[#F2B749] hover:bg-[#F2B749] hover:text-[#0B1E3D] active:scale-[0.98] transition-all whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2B749]"
+                >
+                  <Play
+                    className="h-4 w-4 fill-current transition-transform duration-200 group-hover:scale-110"
+                    aria-hidden="true"
+                  />
+                  <span>Watch 36s Video Demo</span>
                 </button>
               </div>
             </RevealBlock>

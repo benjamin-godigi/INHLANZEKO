@@ -8,6 +8,7 @@ import {
   MapPin,
   MessageCircle,
   Phone,
+  Play,
   Send,
 } from 'lucide-react';
 import { COMPANY_INFO, DEMO_CONFIG, SERVICES } from '../data/siteContent';
@@ -25,11 +26,13 @@ import { AnimatedHeadline, RevealBlock } from './MotionPrimitives';
 interface ContactAndFooterSectionProps {
   onOpenWhatsApp: (serviceName?: string) => void;
   onOpenDesignerModal: () => void;
+  onOpenVideoPage: () => void;
 }
 
 export const ContactAndFooterSection: React.FC<ContactAndFooterSectionProps> = ({
   onOpenWhatsApp,
   onOpenDesignerModal,
+  onOpenVideoPage,
 }) => {
   const [formData, setFormData] = useState<ContactFormData>(INITIAL_CONTACT_FORM);
   const [errors, setErrors] = useState<ContactFormErrors>({});
@@ -537,13 +540,23 @@ export const ContactAndFooterSection: React.FC<ContactAndFooterSectionProps> = (
                 <strong className="text-white">{COMPANY_INFO.legalName}</strong>. The website and its content
                 are not yet the company’s official published website.
               </p>
-              <button
-                type="button"
-                onClick={onOpenDesignerModal}
-                className="shrink-0 whitespace-nowrap rounded-lg border border-[#F2B749]/60 px-4 py-2 text-xs font-semibold text-[#F2B749] hover:bg-[#F2B749] hover:text-[#0B1E3D] transition-colors cursor-pointer"
-              >
-                Contact the Web Designer
-              </button>
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={onOpenVideoPage}
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold text-white hover:bg-white/20 transition-colors cursor-pointer"
+                >
+                  <Play className="h-3.5 w-3.5 fill-current text-[#F2B749]" aria-hidden="true" />
+                  <span>Watch 36s Video</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={onOpenDesignerModal}
+                  className="whitespace-nowrap rounded-lg border border-[#F2B749]/60 px-4 py-2 text-xs font-semibold text-[#F2B749] hover:bg-[#F2B749] hover:text-[#0B1E3D] transition-colors cursor-pointer"
+                >
+                  Contact the Web Designer
+                </button>
+              </div>
             </div>
           </div>
 
